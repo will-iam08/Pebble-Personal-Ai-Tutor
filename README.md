@@ -1,34 +1,65 @@
 <div align="center">
 
-<img src="./docs/assets/icon-128.png" alt="Pebble Icon" width="96" height="96" />
+<img src="./docs/assets/icon-128.png" alt="Pebble, a smiling sprout" width="80" height="80" />
 
-# Pebble — Personal AI Study Tutor
+# Pebble · Personal AI Study Tutor
 
-**Your personal AI academic tutor and virtual study companion that lives in your Chrome Side Panel.**
+**Keep your lecture open. Ask for a hint, try a quiz, and save the tricky parts for later.**
+
+<a href="https://github.com/will-iam08/Pebble-Personal-Ai-Tutor/releases/download/v2.3.0/pebble-chrome-extension-v2.3.0.zip"><img src="./docs/assets/download-chrome.svg" width="300" alt="Download Pebble v2.3.0 for Chrome as a ZIP"></a><br><sub>v2.3.0 · Manual install via Load unpacked · <a href="#quick-start">Setup instructions</a> · <a href="https://github.com/will-iam08/Pebble-Personal-Ai-Tutor/releases/latest">Latest release</a></sub>
+
+[First study session](#first-study-session) · [Features](#features) · [AI models](#supported-ai-models) · [Architecture](#architecture) · [Roadmap](#roadmap) · [Privacy](./PRIVACY.md)
+
+<a href="./docs/assets/screenshot-1-1280x800.png"><img src="./docs/assets/screenshot-1-1280x800.png" alt="A working memory lecture on the left and Pebble’s Chrome Side Panel on the right, ready to read the page" width="100%"></a>
+
+</div>
+
+## What is Pebble?
+
+Pebble is a Chrome Side Panel extension that turns a reading, PDF, screenshot, or set of notes into study material. The original stays in view while you work through questions, check a formula, or build a review deck. Your study companion, Pebble, grows as you practise.
+
+## First study session
+
+Try the topic in the preview above: **working memory**. After [setup](#quick-start), open a reading and select **Read Page / YT**, or paste the sample below into **Notes** and choose **Load Notes**.
+
+<details>
+<summary>Copy a sample paragraph for Notes</summary>
+
+```text
+Working memory holds information while we use it. The phonological loop
+helps us keep speech sounds in mind through mental rehearsal. The
+visuospatial sketchpad holds details such as shapes and locations.
+The central executive directs attention between tasks.
+```
+
+</details>
+
+1. **Chat → Socratic.** Ask: *If I repeat a phone number while looking for a pen, which part of working memory am I using? Give me a hint first.*
+2. **Quiz → Generate Quiz.** Answer without looking back. Compare the explanation with your reading.
+3. **Tips → Generate Tips.** Choose **Save all to FSRS Deck** to review the flashcards later. FSRS schedules each card based on how hard it was to recall.
+
+<details>
+<summary><strong>Try a flashcard here:</strong> Which part of working memory helps you rehearse the number? Click to flip.</summary>
+
+**The phonological loop.** Silently repeating the digits keeps the sound of the number active while you find a pen.
+
+For a brand-new card, here's when Pebble would show it again:
+
+| Again | Hard | Good | Easy |
+| :---: | :---: | :---: | :---: |
+| 10 minutes | 12 hours | 3 days | 15 days |
+
+Later intervals depend on the card's review history. [See the scheduler](./src/utils/fsrs.ts) · [Read the tests](./tests/pebble.test.ts)
+
+</details>
+
+## Features
 
 [![Release](https://img.shields.io/github/v/release/will-iam08/Pebble-Personal-Ai-Tutor?color=E86A33)](https://github.com/will-iam08/Pebble-Personal-Ai-Tutor/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Chrome MV3](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)](./chrome-extension/manifest.json)
 [![TypeScript](https://img.shields.io/badge/TypeScript-React%2019-3178C6?logo=typescript&logoColor=white)](./package.json)
 [![CI](https://github.com/will-iam08/Pebble-Personal-Ai-Tutor/actions/workflows/ci.yml/badge.svg)](https://github.com/will-iam08/Pebble-Personal-Ai-Tutor/actions/workflows/ci.yml)
-
-[Features](#-features) • [Supported AI Models](#-supported-ai-models) • [Quick Start](#-quick-start) • [Architecture](#-architecture) • [Roadmap](#-roadmap) • [Privacy Policy](./PRIVACY.md) • [Chrome Web Store Guide](./docs/CHROME_WEB_STORE.md)
-
-<p>
-  <img src="./docs/assets/promo-small-440x280.png" alt="Pebble — Personal AI Study Tutor Chrome Side Panel Extension" width="440" />
-</p>
-
-</div>
-
----
-
-## What is Pebble?
-
-Pebble turns any webpage, lecture PDF, or set of class notes into an interactive study session right beside what you're reading. Instead of copy-pasting chapters into a generic chat window, Pebble extracts your study material into structured summaries, exam-style quizzes with AI grading, flashcards, a vocabulary bank, and grounded tutor Q&A — all paired with **Pebble**, a cozy study companion pet that levels up as you learn.
-
----
-
-## Features
 
 ### Multi-Source Study Reader
 - **Active Tab & YouTube Transcript Extraction:** Pulls clean article/textbook content from your current Chrome tab — and automatically extracts timestamped captions when you're watching a YouTube lecture.
@@ -56,7 +87,7 @@ Pebble turns any webpage, lecture PDF, or set of class notes into an interactive
 
 ## Supported AI Models
 
-Pebble is **Bring Your Own Key (BYOK)** — your API keys stay strictly in local browser storage and requests go directly from your browser to your chosen provider.
+Choose a local model or **bring your own key (BYOK)**. The extension stores your settings, keys, and deck in your browser. Cloud requests send the study material to the provider you choose. A locally running CLI can still use a cloud service. [Read the privacy policy](./PRIVACY.md).
 
 | Provider | Cost / Tier | Native PDF Upload | Highlights |
 | :--- | :--- | :---: | :--- |
@@ -68,7 +99,7 @@ Pebble is **Bring Your Own Key (BYOK)** — your API keys stay strictly in local
 | **Anthropic Claude** | BYOK API key | Yes | Direct browser access with `claude-sonnet-4` & `claude-3-5-haiku` |
 | **Local Server (`.env`)** | Web dev mode | Yes | Uses `server/index.ts` + `GEMINI_API_KEY` for local web sandbox development |
 
-> **Tip for Ollama in Chrome:** Start Ollama with `OLLAMA_ORIGINS="*"` so Chrome extensions can reach `http://localhost:11434/v1`.
+> **Ollama connection tip:** Check that Ollama is running at `http://localhost:11434/v1`. If an origin restriction blocks the connection, allow only your installed extension’s origin rather than every website.
 
 ---
 
@@ -76,10 +107,10 @@ Pebble is **Bring Your Own Key (BYOK)** — your API keys stay strictly in local
 
 ### Option 1: Install the Pre-Built Chrome Extension (Fastest)
 
-1. Download **`pebble-chrome-extension-v2.3.0.zip`** from the [Latest GitHub Release](https://github.com/will-iam08/Pebble-Personal-Ai-Tutor/releases/latest) and unzip it.
+1. [Download the v2.3.0 extension ZIP](https://github.com/will-iam08/Pebble-Personal-Ai-Tutor/releases/download/v2.3.0/pebble-chrome-extension-v2.3.0.zip) and unzip it. Use the folder containing `manifest.json`, not GitHub’s source archive.
 2. Open Chrome and navigate to `chrome://extensions/`.
 3. Enable **Developer mode** (top-right toggle) → click **Load unpacked** → select the unzipped folder.
-4. Click the **Pebble** icon in your toolbar, click **AI Key** (or the gear icon), pick a free or BYOK provider (Gemini free tier, OpenRouter, Ollama, or Local CLI Bridge), and click **Test Connection**.
+4. Open **Pebble** from the toolbar. Select **AI Key** or the gear icon, configure a [provider](#supported-ai-models), then choose **Test Connection**. You’re ready for your [first study session](#first-study-session).
 
 ### Option 2: Build the Chrome Extension from Source
 
@@ -129,6 +160,14 @@ You can also switch directly to any BYOK provider (Gemini, OpenRouter, Ollama, O
 ---
 
 ## Architecture
+
+Follow a flashcard through the code:
+
+| Step | Where to look |
+| :--- | :--- |
+| Read the material | The [source picker](./src/components/SourceReaderBar.tsx) accepts notes and files. For an open tab, the [extension bridge](./src/utils/extensionBridge.ts) requests the page content. |
+| Generate a deck | [Tutor prompts](./src/utils/tutorPrompts.ts) define the card format. [Study Tips](./src/components/StudyTipsTab.tsx) lets you flip cards and save them for review. |
+| Review or export | [Deck storage](./src/utils/deckStorage.ts) checks for duplicate question text. The [scheduler](./src/utils/fsrs.ts) handles review dates and formats Anki exports. |
 
 One shared React + TypeScript UI compiles cleanly to **both** the Chrome Side Panel extension (`dist-extension/`) and the standalone web sandbox (`dist/`):
 
@@ -188,6 +227,12 @@ Pebble-Personal-Ai-Tutor/
 ---
 
 ## Contributing
+
+<p align="center">
+  <img src="./docs/assets/promo-small-440x280.png" alt="Pebble promotional artwork: the sprout companion next to a stack of cards" width="440" />
+</p>
+
+[Chrome Web Store guide](./docs/CHROME_WEB_STORE.md) · [Listing artwork](./docs/assets) · [CI builds](https://github.com/will-iam08/Pebble-Personal-Ai-Tutor/actions/workflows/ci.yml)
 
 Contributions, bug reports, and feature ideas are welcome! Check out [CONTRIBUTING.md](./CONTRIBUTING.md) to get started, or browse open [Issues](https://github.com/will-iam08/Pebble-Personal-Ai-Tutor/issues).
 
